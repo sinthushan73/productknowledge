@@ -1,0 +1,448 @@
+/* styles.css */
+
+/* Ensure root elements fill the viewport */ 
+html, body {
+ height: 100%;
+ margin: 0;
+ padding: 0;
+ }
+
+/* Fallback background color for slow connections or when images are blocked */
+body.home {
+  background-color: #0f1720; /* dark fallback */
+  background-image: url("Homepage Background.png");/* rename file to avoid spaces */
+  background-size: cover;           /* cover entire viewport */
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;      /* optional: fixed parallax effect */
+  min-height: 100vh;
+  color: #fff;                       /* ensure text is readable */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Semi-opaque overlay to improve text contrast */
+.overlay {
+  position: fixed;
+  inset: 0;                           /* top:0; right:0; bottom:0; left:0; */
+  background: rgba(0, 0, 0, 0.45);    /* adjust opacity to taste */
+  pointer-events: none;               /* allow clicks through overlay */
+  z-index: 0;
+}
+
+/* Ensure main content sits above the overlay */
+.container {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Example hero styles so text remains readable */
+.hero .title {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 1rem 0;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+
+/* change subtitle font style */
+.subtitle {
+  font-family: Display;
+  font-size: 1.80rem;      /* adjust size */
+  font-weight: 600;        /* 300 light, 400 normal, 600 semi-bold, 700 bold */
+  color: rgba(255,255,255,0.95);
+  letter-spacing: 0.2px;   /* optional */
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+}
+
+
+
+/* Buttons */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.dept-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  background: #185088 ;
+  color: #141c27;
+  text-decoration: none;
+  font-family: Display;
+  font-size: 1.08rem;      /* adjust size */
+  font-weight: 600;        /* 300 light, 400 normal, 600 semi-bold, 700 bold */
+
+  border-radius: 8px;
+  transition: background 180ms ease, transform 120ms ease;
+  backdrop-filter: blur(4px);
+}
+
+.dept-btn:hover,
+.dept-btn:focus {
+  background:#f2c94c;;
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* Accessibility: reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .dept-btn { transition: none; transform: none; }
+  body.home { background-attachment: scroll; }
+
+}
+
+/* Make the container a vertical column so header then buttons stack */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;    /* stack children vertically */
+  align-items: center;       /* center children horizontally */
+  justify-content: flex-start; /* keep content at the top */
+}
+
+/* Keep hero content centered horizontally but near the top */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding-top: 4.5rem;   /* adjust distance from top */
+  padding-bottom: 1rem;
+}
+
+/* Ensure the button grid sits directly below the subtitle */
+.button-grid {
+  width: 100%;
+  max-width: 900px;       /* controls how wide the buttons row can grow */
+  margin-top: 1rem;       /* space between subtitle and buttons */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  align-items: start;
+  z-index: 1;
+}
+
+/* Make sure buttons are centered inside each grid cell */
+.dept-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1rem;
+  background: #f5f3ee;
+  color: #141c27;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 180ms ease, transform 120ms ease;
+  backdrop-filter: blur(4px);
+}
+
+/* ===========================
+   Front Office page styles
+   Applies when <body class="dept-page">
+   =========================== */
+
+/* ensure root elements fill the viewport */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* full-page background using the uploaded image */
+body.front-office-landing {
+  background-color: #0f1720; /* fallback color */
+  background-image: url("Front office cover page.png"); /* update path if different */
+  background-size: cover;            /* fill viewport while preserving aspect ratio */
+  background-position: center top; /* keep focal point visible */ background-repeat: no-repeat; }
+  background-repeat: no-repeat;
+  /* background-attachment: fixed;  remove on mobile if problematic */
+  min-height: 100vh;
+  color: #0f1720;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+
+
+
+}
+
+/* optional semi-opaque overlay to improve contrast */
+body.front-office-landing::before {
+  content: "";
+  position: ;
+  inset: 0;
+  background: rgba(0,0,0,0.35); /* adjust opacity to taste */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ensure page content sits above the overlay */
+.dept-container {
+  display: grid;
+  grid-template-columns: 1fr 420px; /* left flexible column, right fixed image column */
+  gap: 2rem;
+  align-items: start;
+  max-width: 1200px;
+  margin: 1 auto;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+
+.dept-container aside { 
+grid-column: 2;
+ grid-row: 1;
+ display: block; }
+
+}
+
+/* hide decorative inline image if you use the background instead */
+.dept-image {
+  display: none; /* remove or change to block if you want it visible */
+}
+
+/* heading and copy readability */
+dept-heading {
+  grid-column: 1;                 /* force heading into left column */
+  margin: 0 0 1rem 0;
+  max-width: 100%;                /* never exceed left column width */
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;               /* left aligned inside left column */
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  line-height: 1.12;
+  color: #0f1720;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  overflow-wrap: break-word;      /* wrap long words */
+  word-break: break-word;
+  hyphens: auto;
+  padding-right: 0.5rem;          /* small breathing room from the column edge */
+}
+
+
+/* Keep paragraph copy inside left column too */
+.dept-copy {
+  grid-column: 1;
+  color: #0f1720;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+/* paragraph copy */
+.dept-copy p {
+  margin: 0 0 1rem 0;
+  color: #0f1720);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+}
+
+/* CTA buttons */
+.dept-cta {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.start-btn, .menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #0f1720;
+  background: #fff;
+}
+
+
+/* Button hover, focus, and active states — paste after your existing button rules */
+.start-btn,
+.menu-btn {
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms ease, box-shadow 180ms ease;
+  will-change: transform, background-color;
+}
+
+/* Hover and pointer focus */
+.start-btn:hover,
+.menu-btn:hover,
+.start-btn:focus-visible,
+.menu-btn:focus-visible {
+  background-color: #f2c94c; /* highlight background color on hover (change to your preferred hex) */
+  color: #06102a;            /* text color when highlighted */
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  outline: none;
+}
+
+/* Active / pressed state */
+.start-btn:active,
+.menu-btn:active {
+  transform: translateY(-1px) scale(0.995);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+}
+
+/* Accessible focus ring for keyboard users */
+.start-btn:focus-visible,
+.menu-btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(242,201,76,0.18), 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .start-btn,
+  .menu-btn {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+
+
+
+
+
+
+/* responsive tweaks */
+@media (max-width: 768px) {
+  .dept-container {
+    flex-direction: column;
+    padding-top: 6rem; /* give space if you have a fixed header */
+  }
+  body.front-office-landing::before { background: rgba(0,0,0,0.45); }
+  .dept-heading { font-size: clamp(1.4rem, 5vw, 2rem); text-align: left; padding-left: 1rem; padding-right: 1rem; }
+  .dept-container { padding-left: 1rem; padding-right: 1rem; 
+}
+
+
+
+
+
+
+
+/* CTA buttons stay under the copy in the left column */
+.dept-cta {
+  grid-column: 1;
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* If you used the background image instead of an <img>, ensure the right column is reserved */
+.dept-container .right-reserve {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  pointer-events: none; /* decorative only */
+}
+
+/* Responsive: stack columns on small screens so heading sits above the image */
+@media (max-width: 880px) {
+  .dept-container {
+    grid-template-columns: 1fr;
+    padding-top: 3.5rem;
+  }
+  .dept-container aside,
+  .dept-container .right-reserve {
+    grid-column: 1;
+    order: 2; /* show image after text */
+  }
+  .dept-heading {
+    text-align: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+
+/* Optional: add a subtle left-column background to guarantee contrast */
+.dept-left-bg {
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.12));
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+
+
+/* Quiz and button helpers */
+.dept-cta { margin-top:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.start-btn, .menu-btn, .action-btn {
+  padding:10px 16px;
+ border-radius:6px; 
+cursor:pointer; 
+background:#0078d4; 
+color:#fff; 
+font-weight:600; 
+border:none; 
+text-decoration:none; 
+display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+.menu-btn { background:#6c757d; color:#fff; text-decoration:none; }
+.action-btn { background:#0078d4; color:#fff; border:none; }
+.answer-box { margin-top:16px; padding:12px; background:#f1f9ff; border-left:4px solid #0078d4; border-radius:4px; color:#0b3b5a; }
+.hidden { display:none; }
+.progress { margin-top:10px; color:#666; font-size:0.95rem; }
+.action-btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+
+
+/* Background area on the quiz page */
+.dept-container {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff; /* fallback color */
+  border-radius: 8px;
+  transition: background-image 400ms ease-in-out;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Optional overlay to darken image for text readability */
+.dept-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.18); /* adjust opacity for contrast */
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure section content sits above the background overlay */
+.dept-container > section,
+.dept-container > aside {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fade helper (alternative approach) */
+.bg-fade {
+  transition: opacity 400ms ease;
+  opacity: 1;
+}
+.bg-fade.hidden {
+  opacity: 0;
+}
+
+

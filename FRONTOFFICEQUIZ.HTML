@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Front Office Quiz</title>
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --accent:#0b6efd;
+      --muted:#6b7280;
+      --box:#eef2ff;
+      --danger:#e11d48;
+      --yellow:#facc15;
+    }
+
+    /* Page layout */
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#f3f6fb 0%,var(--bg) 100%);
+      color:#111827;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+    }
+
+    /* Decorative translucent background image (keeps markup unchanged) */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image: url("FOBACKGROUNDQUIZ.PNG"); /* replace with your background image */
+      background-size:cover;
+      background-position:center;
+      opacity:0.28; /* adjust transparency */
+      z-index:-1;
+      pointer-events:none;
+      filter: saturate(0.95) contrast(0.98);
+    }
+
+    .container{
+      width:100%;
+      max-width:1000px;
+      background:var(--card)#185088;
+      border-radius:12px;
+      box-shadow:0 8px 30px #185088;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:24px;
+      padding:28px;
+    }
+
+    /* Left column */
+    .quiz-area{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .title{
+      font-size:1.15rem;
+      font-weight:600;
+    }
+    .progress{
+      color:var(--muted);
+      font-size:0.95rem;
+      font-weight:400;
+    }
+
+    .question-card{
+      background:;
+      border-radius:10px;
+      padding:20px;
+      border:5px solid #e6eef8;
+      min-height:140px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .question-text{
+      font-size:1.05rem;
+      line-height:1.4;
+      font-weight:600;
+    }
+
+    /* Answer box: use hidden attribute for accessibility consistency */
+    .answer-box{
+      margin-top:8px;
+      padding:14px;
+      border-radius:8px;
+      background:var(--box);
+      border:1px dashed rgba(11,110,253,0.12);
+      min-height:48px;
+      display:flex;
+      align-items:center;
+      color:#185088;
+      font-weight:600;
+    }
+    .answer-box[hidden]{
+      display:none;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top:6px;
+    }
+    button{
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      background:var#eef2f7;;
+      color:var(--muted);
+      box-shadow:0 6px 18px rgba(11,110,253,0.12);
+    }
+    button.secondary{
+      background:#eef2f7;
+      color:#0b3a8c;
+      box-shadow:none;
+      border:1px solid #e6eef8;
+    }
+    button.ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid #e9eef6;
+      font-weight:600;
+    }
+    button:disabled{
+      opacity:0.5;
+      cursor:not-allowed;
+    }
+
+    /* Active button style (yellow) */
+    button.active{
+      background:var(--yellow);
+      color:#1f2937;
+      box-shadow:0 6px 18px rgba(250,204,21,0.18);
+      border:1px solid rgba(0,0,0,0.06);
+    }
+    button.secondary.active,
+    button.ghost.active{
+      background:var(--yellow);
+      color:#1f2937;
+      box-shadow:0 6px 18px rgba(250,204,21,0.12);
+    }
+
+/* Muted state for Next button */
+    /* ADDED: muted state CSS */
+    button.muted {
+      background: var(--muted);
+      color: #ffffff;
+      box-shadow: none;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    button.muted:hover,
+    button.muted:focus {
+      background: rgba(107,114,128,0.95);
+      outline: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+
+
+
+
+
+
+
+
+    /* Right column */
+    .visual{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .image-frame{
+      width:100%;
+      height:260px;
+      border-radius:10px;
+      overflow:hidden;
+      background:#f3f6fb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid #e6eef8;
+      position:relative;
+    }
+    .image-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:opacity 220ms ease;
+      opacity:1;
+    }
+    .image-caption{
+      color:var(--muted);
+      font-size:0.95rem;
+      #imageCaption{ display:none!important;}
+
+
+
+
+    
+
+    /* Footer row for small screens */
+    @media (max-width:920px){
+      .container{ grid-template-columns:1fr; }
+      .image-frame{ height:180px; }
+
+
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="quizTitle">
+    <div class="quiz-area">
+      <div class="header">
+        <div>
+          <div id="quizTitle" class="title">Front Desk Knowledge Base</div>
+          <div class="progress" id="progressText">Question 1 of 5</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="mainMenuBtn" class="secondary" title="Go to main menu">Main Menu</button>
+        </div>
+      </div>
+
+      <div class="question-card" aria-live="polite">
+        <div id="questionText" class="question-text">Loading question...</div>
+
+        <div id="answerBox" class="answer-box" role="status" aria-hidden="true" hidden></div>
+
+        <div class="controls">
+          <button id="checkBtn">Check Answer</button>
+          <button id="nextBtn" class="ghost">Next</button>
+          <button id="restartBtn" class="secondary" style="display:none">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual" aria-hidden="false">
+      <div class="image-frame" id="imageFrame" aria-label="">
+        <img id="sideImage" src="https://picsum.photos/seed/1/800/600" alt="Random illustration">
+      </div>
+      <div class="image-caption" id="imageCaption">Tip: Images change randomly when you click Next</div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Configuration ======
+    const HOMEPAGE_URL = "/"; // set this to your homepage URL
+
+    // Sample questions array. Replace or extend with your own questions.
+    const questions = [
+      { q: "What is the first step when greeting a guest at the front desk?", a: "Smile, make eye contact, and greet them politely." },
+      { q: "How should you handle a guest complaint?", a: "Listen actively, apologize, and offer a solution or escalate appropriately." },
+      { q: "What information do you need to check a guest in?", a: "Valid ID, reservation details, and payment method." },
+      { q: "How do you prioritize tasks during a busy shift?", a: "Triage urgent guest needs first, delegate when possible, and keep communication clear." },
+      { q: "What is the correct way to transfer a call?", a: "Inform the caller, provide the recipient's name, and complete the transfer smoothly." }
+    ];
+
+    // Array of image URLs for the right-hand side. Use your own images if desired.
+    const images = [
+      "FOIMAGE1.png",
+      "FOIMAGE2.png",
+      "FOIMAGE3.png",
+      "FOIMAGE4.png",
+      "FOIMAGE5.png",
+      "FOIMAGE6.png",
+      "FOIMAGE7.png",
+      "FOIMAGE8.png",
+      "FOIMAGE9.png",
+      "FOIMAGE10.png",
+      "FOIMAGE11.png"
+    ];
+
+    // ====== State ======
+    let currentIndex = 0;
+    let currentImageIndex = 0;
+
+    // ====== Elements ======
+    const questionText = document.getElementById("questionText");
+    const answerBox = document.getElementById("answerBox");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+    const progressText = document.getElementById("progressText");
+    const mainMenuBtn = document.getElementById("mainMenuBtn");
+    const sideImage = document.getElementById("sideImage");
+    const imageCaption = document.getElementById("imageCaption");
+    if (imageCaption) imageCaption.style.display = 'none';
+
+
+    // Ensure answerBox is focusable for screen readers when revealed
+    answerBox.setAttribute("tabindex", "-1");
+    answerBox.hidden = true;
+    answerBox.setAttribute("aria-hidden", "true");
+
+    // ====== Helpers ======
+    //UPDATED: setActiveButton now clears both active and muted classes and supports options
+    function setActiveButton(btn, opts = {}) {
+      // clear both active and muted from all buttons
+      document.querySelectorAll('button').forEach(b => {
+        b.classList.remove('active', 'muted');
+      });
+
+      if (!btn || !btn.classList) return;
+
+      // if opts.muted is true, add muted; otherwise add active
+      if (opts.muted) {
+        btn.classList.add('muted');
+      } else {
+        btn.classList.add('active');
+      }
+    }
+
+
+    // ====== Functions ======
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      questionText.textContent = item.q;
+      hideAnswer();
+      updateProgress();
+      // If last question, show Restart and hide Next; otherwise show Next and hide Restart
+      if (currentIndex === questions.length - 1) {
+        nextBtn.style.display = "none";
+        restartBtn.style.display = "inline-block";
+      } else {
+        nextBtn.style.display = "inline-block";
+        restartBtn.style.display = "none";
+      }
+    }
+
+    function showAnswer() {
+      const item = questions[currentIndex];
+      answerBox.textContent = item.a;
+      answerBox.hidden = false;
+      answerBox.setAttribute("aria-hidden", "false");
+      // Move focus so screen readers announce the revealed answer
+      answerBox.focus({ preventScroll: true });
+    }
+
+    function hideAnswer() {
+      answerBox.textContent = "";
+      answerBox.hidden = true;
+      answerBox.setAttribute("aria-hidden", "true");
+    }
+
+    function updateProgress() {
+      progressText.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+    }
+
+    function goNext() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        changeRandomImage();
+      }
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      renderQuestion();
+      changeRandomImage(true);
+    }
+
+    function changeRandomImage(forceDifferent = false) {
+      if (!images || images.length === 0) {
+        // No images provided: keep existing src (placeholder) and update caption
+        imageCaption.textContent = 'No illustrations available';
+        return;
+      }
+
+      // pick a random index; ensure different from current when requested and possible
+      let nextIndex = Math.floor(Math.random() * images.length);
+      if (forceDifferent && images.length > 1) {
+        let attempts = 0;
+        while (nextIndex === currentImageIndex && attempts < 10) {
+          nextIndex = Math.floor(Math.random() * images.length);
+          attempts++;
+        }
+      }
+      currentImageIndex = nextIndex;
+
+      // fade out current image, preload new image, then swap when loaded
+      sideImage.style.opacity = 0;
+
+      const pre = new Image();
+      pre.onload = () => {
+        // swap only after the new image is ready to avoid blank frames
+        sideImage.src = pre.src;
+        sideImage.alt = `Illustration ${currentImageIndex + 1}`;
+        imageCaption.textContent = `Illustration ${currentImageIndex + 1} of ${images.length}`;
+        // restore opacity (CSS transition handles smooth fade)
+        requestAnimationFrame(() => {
+          sideImage.style.opacity = 1;
+        });
+      };
+      pre.onerror = () => {
+        // if preload fails, keep existing image and show a helpful caption
+        imageCaption.textContent = `Illustration ${currentImageIndex + 1} (failed to load)`;
+        sideImage.style.opacity = 1;
+      };
+      pre.src = images[currentImageIndex];
+    }
+
+    // ====== Event Listeners ======
+    checkBtn.addEventListener("click", function () {
+      showAnswer();
+      setActiveButton(this);
+    });
+
+    nextBtn.addEventListener("click", function () {
+      goNext();
+      setActiveButton(this);
+    });
+
+    restartBtn.addEventListener("click", function () {
+      restartQuiz();
+      setActiveButton(this);
+    });
+
+    mainMenuBtn.addEventListener("click", function () {
+      setActiveButton(this);
+      // navigate to homepage using the constant
+      window.location.href = 'index.html'
+    });
+
+    // Keyboard accessibility: Enter on Check, Right Arrow for Next
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        // if focus is on a button or link, let it handle; otherwise trigger Check
+        const active = document.activeElement;
+        if (active && (active.tagName === "BUTTON" || active.tagName === "A")) return;
+        showAnswer();
+        setActiveButton(checkBtn);
+      } else if (e.key === "ArrowRight") {
+        if (currentIndex < questions.length - 1) {
+          goNext();
+          setActiveButton(nextBtn);
+        }
+      }
+    });
+
+    // ====== Init ======
+    // set initial image index and preload if images exist
+    if (images && images.length > 0) {
+      currentImageIndex = Math.floor(Math.random() * images.length);
+      // preload initial image to avoid blank frames
+      const initial = new Image();
+      initial.onload = () => {
+        sideImage.src = initial.src;
+        sideImage.alt = `Illustration ${currentImageIndex + 1}`;
+        imageCaption.textContent = `Illustration ${currentImageIndex + 1} of ${images.length}`;
+        sideImage.style.opacity = 1;
+      };
+      initial.onerror = () => {
+        // fallback: keep existing src and show caption
+        imageCaption.textContent = `Illustration ${currentImageIndex + 1} (failed to load)`;
+      };
+      initial.src = images[currentImageIndex];
+    } else {
+      // keep the placeholder image already in HTML and update caption
+      imageCaption.textContent = 'No illustrations available';
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
